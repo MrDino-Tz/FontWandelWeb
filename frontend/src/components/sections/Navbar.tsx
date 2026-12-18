@@ -18,9 +18,9 @@ const platformImages: Record<string, string> = {
 const MENU_WRAPPER =
   'hs-dropdown [--adaptive:none] [--is-collapse:true] [--strategy:static] lg:[--is-collapse:false] lg:[--strategy:absolute] lg:[--trigger:hover]';
 const MENU_PANEL =
-  'hs-dropdown-menu hs-dropdown-open:opacity-100 relative start-0 top-full z-10 mt-2 hidden w-full max-w-(--breakpoint-md) min-w-60 opacity-0 transition-[opacity,margin] duration-150 before:absolute before:start-0 before:-top-5 before:h-5 before:w-full lg:left-1/2 lg:-translate-x-1/2 lg:duration-300';
+  'hs-dropdown-menu hs-dropdown-open:opacity-100 relative start-0 top-full z-10 mt-2 hidden w-full max-w-2xl min-w-60 opacity-0 transition-[opacity,margin] duration-150 before:absolute before:start-0 before:-top-5 before:h-5 before:w-full lg:left-1/2 lg:top-[calc(100%+0.5rem)] lg:-translate-x-1/2 lg:duration-300 lg:before:-top-8 lg:before:h-8';
 const MENU_INNER =
-  'from-teal-100 via-transparent to-white px-4 py-2 lg:mx-6 lg:rounded-lg lg:bg-white lg:bg-linear-to-t/oklch lg:px-10 lg:py-10 lg:shadow-lg lg:ring-1 lg:ring-teal-950/5 xl:px-16';
+  'from-teal-100 via-transparent to-white px-4 py-2 lg:mx-4 lg:flex lg:min-h-[30rem] lg:flex-col lg:rounded-lg lg:bg-white lg:bg-linear-to-t/oklch lg:px-8 lg:py-6 lg:shadow-lg lg:ring-1 lg:ring-teal-950/5 xl:px-10';
 
 function MenuToggle({
   id,
@@ -108,8 +108,8 @@ function ServicesMenu() {
           <p className="text-sm text-slate-600">
             Practical, connected, and secure solutions for your operations
           </p>
-          <hr className="mb-5 border border-teal-300" />
-          <div className="gap-4 py-1 md:grid md:grid-cols-2 md:p-2">
+          <hr className="mb-4 border border-teal-300" />
+          <div className="gap-4 py-1 md:grid md:grid-cols-2 md:p-2 lg:flex-1 lg:content-center">
             {servicesMenu.map((section) => (
               <div key={section.sectionTitle} className="flex flex-col">
                 <p className="text-sm text-slate-600">{section.sectionTitle}</p>
@@ -145,8 +145,8 @@ function ProductsMenu() {
           <p className="text-sm text-slate-600">
             Ready-to-deploy software — sold and licensed directly to businesses
           </p>
-          <hr className="mb-5 border border-teal-300" />
-          <div className="grid grid-cols-1 gap-4 py-1 sm:grid-cols-2 xl:grid-cols-3 xl:p-2 2xl:grid-cols-2">
+          <hr className="mb-4 border border-teal-300" />
+          <div className="grid grid-cols-1 gap-4 py-1 sm:grid-cols-2 xl:p-2 lg:flex-1 lg:content-center">
             {productsMenu.map((product) => (
               <div key={product.title} className="flex h-full flex-col">
                 <Link
@@ -154,16 +154,16 @@ function ProductsMenu() {
                   to={product.href}
                 >
                   <img
-                    className="aspect-video w-full rounded-xl object-cover transition-transform duration-500 ease-in-out group-hover:scale-105 group-focus:scale-105"
+                    className="aspect-video w-full rounded-xl object-cover transition-transform duration-500 ease-in-out group-hover:scale-105 group-focus:scale-105 lg:h-24 lg:bg-[#EBF0F6] lg:object-contain xl:h-28"
                     src={asset(platformImages[product.image] ?? '/assets/images/net-kitonga.svg')}
                     alt={product.title}
                     loading="lazy"
                   />
-                  <div className="mt-5 flex flex-1 flex-col">
+                  <div className="mt-3 flex flex-1 flex-col">
                     <h3 className="text-sm font-medium text-slate-800">
                       {product.title}
                     </h3>
-                    <p className="mt-3 text-sm text-slate-500 xl:hidden 2xl:block">
+                    <p className="mt-2 text-sm text-slate-500 lg:hidden">
                       {product.description}
                     </p>
                   </div>
@@ -207,7 +207,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed start-1/2 top-5 z-50 mx-auto flex w-full max-w-[calc(100%-2rem)] -translate-x-1/2 transform flex-wrap rounded-2xl border-b border-slate-100 bg-white bg-linear-to-t/oklch from-teal-100 via-transparent to-white px-4 py-2 shadow-xs sm:max-w-xl md:max-w-4xl md:flex-nowrap md:justify-start lg:max-w-5xl xl:max-w-6xl xl:shadow-none xl:ring-teal-950/5 2xl:max-w-[81rem] 2xl:via-0%">
-      <nav className="relative mx-auto w-full px-4 sm:px-6 lg:flex lg:max-w-7xl lg:items-center lg:justify-between lg:gap-3 lg:px-8 2xl:max-w-[85rem]">
+      <nav className="relative mx-auto w-full px-4 sm:px-6 lg:static lg:flex lg:max-w-7xl lg:items-center lg:justify-between lg:gap-3 lg:px-8 2xl:max-w-[85rem]">
         <div className="flex items-center justify-between gap-x-1">
           <Link
             to="/"
