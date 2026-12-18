@@ -701,6 +701,116 @@ function ContactEditor() {
   );
 }
 
+function ProjectsEditor() {
+  const { content, set, push, removeAt } = useContent();
+  const p = content.projects;
+  const moveItem = (i: number, dir: -1 | 1) =>
+    set(['projects', 'items'], moveInList(p.items, i, dir));
+  return (
+    <>
+      <Card title="Projects — Page" hint="Heading, intro, and closing call-to-action on the Projects page.">
+        <Field label="Page heading">
+          <input className={inputCls} value={p.heading} onChange={(e) => set(['projects', 'heading'], e.target.value)} />
+        </Field>
+        <Field label="Intro / subheading">
+          <textarea className={inputCls} rows={3} value={p.sub} onChange={(e) => set(['projects', 'sub'], e.target.value)} />
+        </Field>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field label="Closing CTA label">
+            <input className={inputCls} value={p.cta.label} onChange={(e) => set(['projects', 'cta', 'label'], e.target.value)} />
+          </Field>
+          <Field label="Closing CTA link">
+            <input className={inputCls} value={p.cta.to} onChange={(e) => set(['projects', 'cta', 'to'], e.target.value)} />
+          </Field>
+        </div>
+      </Card>
+      <Card title="Projects — Cards" hint="Projects shown on the public Projects page. Upload real images or pick a bundled image.">
+        <ListShell
+          addLabel="Add project"
+          onAdd={() =>
+            push(['projects', 'items'], {
+              title: 'New project',
+              category: 'Project',
+              client: '',
+              description: '',
+              image: AVAILABLE_IMAGES[0],
+              tags: [],
+              link: { label: 'Discuss a similar project', to: '/contact' },
+            })
+          }
+        >
+          {p.items.map((item, i) => (
+            <ItemShell key={i} index={i} total={p.items.length} onRemove={() => removeAt(['projects', 'items'], i)} onMove={(d) => moveItem(i, d)}>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Title">
+                  <input className={inputCls} value={item.title} onChange={(e) => set(['projects', 'items', i, 'title'], e.target.value)} />
+                </Field>
+                <Field label="Category">
+                  <input className={inputCls} value={item.category} onChange={(e) => set(['projects', 'items', i, 'category'], e.target.value)} />
+                </Field>
+              </div>
+              <Field label="Client / organization (optional)">
+                <input className={inputCls} value={item.client} onChange={(e) => set(['projects', 'items', i, 'client'], e.target.value)} />
+              </Field>
+              <Field label="Description">
+                <textarea className={inputCls} rows={3} value={item.description} onChange={(e) => set(['projects', 'items', i, 'description'], e.target.value)} />
+              </Field>
+              <Field label="Image">
+                <ImageDropzone value={item.image} onChange={(v) => set(['projects', 'items', i, 'image'], v)} />
+              </Field>
+              <Field label="…or pick a bundled image">
+                <select className={inputCls} value={item.image && AVAILABLE_IMAGES.includes(item.image) ? item.image : ''} onChange={(e) => set(['projects', 'items', i, 'image'], e.target.value || undefined)}>
+                  <option value="">No image</option>
+                  {item.image && !AVAILABLE_IMAGES.includes(item.image) && (
+                    <option value={item.image}>Custom upload</option>
+                  )}
+                  {AVAILABLE_IMAGES.map((src) => (
+                    <option key={src} value={src}>{src.split('/').pop()}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Tags (one per line)">
+                <textarea
+                  className={inputCls}
+                  rows={2}
+                  value={item.tags.join('\n')}
+                  onChange={(e) => set(['projects', 'items', i, 'tags'], e.target.value.split('\n'))}
+                />
+              </Field>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Link label (optional)">
+                  <input
+                    className={inputCls}
+                    value={item.link?.label ?? ''}
+                    onChange={(e) =>
+                      set(['projects', 'items', i, 'link'], {
+                        label: e.target.value,
+                        to: item.link?.to ?? '/contact',
+                      })
+                    }
+                  />
+                </Field>
+                <Field label="Link URL (optional)">
+                  <input
+                    className={inputCls}
+                    value={item.link?.to ?? ''}
+                    onChange={(e) =>
+                      set(['projects', 'items', i, 'link'], {
+                        label: item.link?.label ?? '',
+                        to: e.target.value,
+                      })
+                    }
+                  />
+                </Field>
+              </div>
+            </ItemShell>
+          ))}
+        </ListShell>
+      </Card>
+    </>
+  );
+}
+
 type SectionCardKey =
   | 'hero'
   | 'layout'
@@ -712,6 +822,7 @@ type SectionCardKey =
   | 'cta'
   | 'contact'
   | 'about'
+  | 'projects'
   | 'footer';
 
 const SECTION_CARDS: {
@@ -731,6 +842,7 @@ const SECTION_CARDS: {
   { key: 'contact', path: '/fontadmin/contact-info', title: 'Contact Info', hint: 'Channels driving home, footer, and contact page.', group: 'homepage' },
   { key: 'cta', path: '/fontadmin/cta-banner', title: 'CTA Banner', hint: 'Closing banner text and button.', group: 'homepage' },
   { key: 'about', path: '/fontadmin/about-page', title: 'About Page', hint: 'Headline, story, stats, foundation, leadership.', group: 'pages' },
+  { key: 'projects', path: '/fontadmin/projects', title: 'Projects', hint: 'Projects page heading, intro, project cards, and CTA.', group: 'pages' },
   { key: 'footer', path: '/fontadmin/footer', title: 'Footer', hint: 'Brand name and description.', group: 'pages' },
 ];
 
@@ -749,7 +861,7 @@ function HomepageCards() {
                   {group === 'homepage' ? 'Homepage sections' : 'Site-wide'}
                 </p>
                 <h2 className="mt-1 text-lg font-semibold text-slate-800">
-                  {group === 'homepage' ? 'Arrange and edit the homepage' : 'About page and footer'}
+                  {group === 'homepage' ? 'Arrange and edit the homepage' : 'About page, projects, and footer'}
                 </h2>
               </div>
               <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-500 ring-1 ring-slate-200">
@@ -807,6 +919,7 @@ function SectionDetail({ cardKey }: { cardKey: SectionCardKey }) {
       {cardKey === 'cta' && <CtaEditor />}
       {cardKey === 'contact' && <ContactEditor />}
       {cardKey === 'about' && <AboutEditor />}
+      {cardKey === 'projects' && <ProjectsEditor />}
       {cardKey === 'footer' && <FooterEditor />}
     </div>
   );
@@ -981,13 +1094,15 @@ function Dashboard() {
   const total = content.homeLayout.length;
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile value={visits.total} label={`Visitors (this device · ${visits.today} today)`} />
         <StatTile value={content.showcase.items.length} label="Services in showcase" to="/fontadmin/showcase" />
         <StatTile value={content.grid.cards.length} label="Why-us trust cards" to="/fontadmin/grid" />
         <StatTile value={content.animated.cards.length} label="Process steps" to="/fontadmin/animated" />
         <StatTile value={content.contact.channels.length} label="Contact channels" to="/fontadmin/contact" />
         <StatTile value={`${visible}/${total}`} label="Homepage sections visible" to="/fontadmin/layout" />
+        <StatTile value={content.projects.items.length} label="Projects" to="/fontadmin/projects" />
+        <StatTile value={content.partners.items.length} label="Trusted partners" to="/fontadmin/partners" />
       </div>
       <Card title="Homepage order" hint="Top to bottom as visitors see it. Arrange in Homepage Layout.">
         <div className="flex flex-wrap items-center gap-2">
@@ -1095,6 +1210,7 @@ export default function Admin({ view }: { view: AdminView }) {
   const nav = [
     { to: '/fontadmin/dashboard', label: 'Dashboard', icon: I.LayoutDashboard },
     { to: '/fontadmin/homepage', label: 'Homepage', icon: I.Layers },
+    { to: '/fontadmin/projects', label: 'Projects', icon: I.Layers },
     { to: '/fontadmin/settings', label: 'Settings', icon: I.Settings },
   ];
 

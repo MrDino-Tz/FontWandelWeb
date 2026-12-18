@@ -156,6 +156,25 @@ export interface PartnersContent {
   items: PartnerItem[];
 }
 
+export interface ProjectItem {
+  title: string;
+  category: string;
+  /** Optional client or organization name. */
+  client: string;
+  description: string;
+  image?: string;
+  tags: string[];
+  /** Optional card action, e.g. "Discuss a similar project". */
+  link?: Btn;
+}
+
+export interface ProjectsContent {
+  heading: string;
+  sub: string;
+  items: ProjectItem[];
+  cta: Btn;
+}
+
 export interface SiteContent {
   hero: HeroContent;
   homeLayout: HomeLayoutItem[];
@@ -167,6 +186,7 @@ export interface SiteContent {
   contact: ContactContent;
   sectors: SectorsContent;
   partners: PartnersContent;
+  projects: ProjectsContent;
   footer: FooterContent;
 }
 
@@ -388,6 +408,72 @@ const defaults: SiteContent = {
     description:
       'FontWandel Technologies Ltd. is a digital transformation and innovation company enabling organizations to embrace secure, connected technology.',
   },
+  projects: {
+    heading: 'Projects',
+    sub: 'Selected work delivered for organizations across Tanzania — from custom web systems to cybersecurity and digital transformation.',
+    cta: { label: 'Start a project', to: '/contact' },
+    items: [
+      {
+        title: 'EMAC Tanzania Website & IT Modernization',
+        category: 'Web Development & IT Consultancy',
+        client: 'EMAC Tanzania (E-MAC)',
+        description:
+          'Website redevelopment, IT consultancy and maintenance, and cybersecurity solutions.',
+        image: '/assets/images/graph.webp',
+        tags: ['Website redevelopment', 'IT consultancy', 'Cybersecurity'],
+        link: { label: 'Discuss a similar project', to: '/contact' },
+      },
+      {
+        title: 'Zion Impact FM 100.1 Broadcast Web System',
+        category: 'Custom Web System',
+        client: 'Zion Impact FM 100.1',
+        description: 'A web system supporting on-air programs and radio programming.',
+        image: '/assets/images/platform-automation.svg',
+        tags: ['Web system', 'Broadcast operations'],
+        link: { label: 'Discuss a similar project', to: '/contact' },
+      },
+      {
+        title: 'CanaanQuest Safaris Booking Website',
+        category: 'Web Development & Integrations',
+        client: 'CanaanQuest Safaris',
+        description:
+          'A travel agency website with direct booking and vendor interlinking.',
+        image: '/assets/images/platform-analytics.svg',
+        tags: ['Website', 'Direct booking', 'Vendor interlinking'],
+        link: { label: 'Discuss a similar project', to: '/contact' },
+      },
+      {
+        title: 'CBYO Community Website',
+        category: 'NGO Website',
+        client: 'Capacity Building for Youth Organization (CBYO)',
+        description:
+          'A website for a youth NGO delivered as a disclosed community partnership.',
+        image: '/assets/images/automation-workflow.svg',
+        tags: ['Website', 'Community partnership'],
+        link: { label: 'Discuss a similar project', to: '/contact' },
+      },
+      {
+        title: 'Foleni Kiganjani Queue Management',
+        category: 'Wandel Suite Product',
+        client: 'Wandel Suite',
+        description:
+          'Digital ticketing and notifications that end wait-time chaos at service points.',
+        image: '/assets/images/foleni-kiganjani.svg',
+        tags: ['Digital ticketing', 'Queue management'],
+        link: { label: 'Explore Wandel Suite', to: '/platform' },
+      },
+      {
+        title: 'Duka Kamili Retail Operations Platform',
+        category: 'Wandel Suite Product',
+        client: 'Wandel Suite',
+        description:
+          'Invoicing, inventory tracking, and sales management in one platform for shops and SMEs.',
+        image: '/assets/images/duka-kamili.svg',
+        tags: ['Invoicing', 'Inventory', 'Sales management'],
+        link: { label: 'Explore Wandel Suite', to: '/platform' },
+      },
+    ],
+  },
   sectors: {
     heading: 'Who we serve',
     sub: 'From government offices to market stalls — wherever fragmented manual work holds an organization back.',
@@ -480,6 +566,21 @@ export function migrate(saved: Partial<SiteContent>): SiteContent {
   const merged = { ...defaults, ...saved } as SiteContent;
   merged.homeLayout = normalizeLayout(saved.homeLayout);
   merged.about = { ...defaults.about, ...(saved.about ?? {}) };
+  const savedProjects = saved.projects as Partial<ProjectsContent> | undefined;
+  merged.projects = {
+    ...defaults.projects,
+    ...(savedProjects ?? {}),
+    cta: { ...defaults.projects.cta, ...(savedProjects?.cta ?? {}) },
+    items: Array.isArray(savedProjects?.items)
+      ? savedProjects.items.map((item) => ({
+          ...item,
+          category: item.category ?? '',
+          client: item.client ?? '',
+          description: item.description ?? '',
+          tags: Array.isArray(item.tags) ? item.tags : [],
+        }))
+      : defaults.projects.items,
+  };
   // Carry forward replaced default artwork: anything still pointing at the
   // previous default image gets the current default (a deliberate custom
   // pick of the same file can be re-selected in the dashboard).

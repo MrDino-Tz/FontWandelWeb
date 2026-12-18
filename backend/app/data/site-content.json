@@ -197,5 +197,108 @@
   "footer": {
     "companyName": "FontWandel Technologies Ltd.",
     "description": "FontWandel Technologies Ltd. is a digital transformation and innovation company enabling organizations to embrace secure, connected technology."
+  },
+  "projects": {
+    "heading": "Projects",
+    "sub": "Selected work delivered for organizations across Tanzania — from custom web systems to cybersecurity and digital transformation.",
+    "cta": {
+      "label": "Start a project",
+      "to": "/contact"
+    },
+    "items": [
+      {
+        "title": "EMAC Tanzania Website & IT Modernization",
+        "category": "Web Development & IT Consultancy",
+        "client": "EMAC Tanzania (E-MAC)",
+        "description": "Website redevelopment, IT consultancy and maintenance, and cybersecurity solutions.",
+        "image": "/assets/images/graph.webp",
+        "tags": [
+          "Website redevelopment",
+          "IT consultancy",
+          "Cybersecurity"
+        ],
+        "link": {
+          "label": "Discuss a similar project",
+          "to": "/contact"
+        }
+      },
+      {
+        "title": "Zion Impact FM 100.1 Broadcast Web System",
+        "category": "Custom Web System",
+        "client": "Zion Impact FM 100.1",
+        "description": "A web system supporting on-air programs and radio programming.",
+        "image": "/assets/images/platform-automation.svg",
+        "tags": [
+          "Web system",
+          "Broadcast operations"
+        ],
+        "link": {
+          "label": "Discuss a similar project",
+          "to": "/contact"
+        }
+      },
+      {
+        "title": "CanaanQuest Safaris Booking Website",
+        "category": "Web Development & Integrations",
+        "client": "CanaanQuest Safaris",
+        "description": "A travel agency website with direct booking and vendor interlinking.",
+        "image": "/assets/images/platform-analytics.svg",
+        "tags": [
+          "Website",
+          "Direct booking",
+          "Vendor interlinking"
+        ],
+        "link": {
+          "label": "Discuss a similar project",
+          "to": "/contact"
+        }
+      },
+      {
+        "title": "CBYO Community Website",
+        "category": "NGO Website",
+        "client": "Capacity Building for Youth Organization (CBYO)",
+        "description": "A website for a youth NGO delivered as a disclosed community partnership.",
+        "image": "/assets/images/automation-workflow.svg",
+        "tags": [
+          "Website",
+          "Community partnership"
+        ],
+        "link": {
+          "label": "Discuss a similar project",
+          "to": "/contact"
+        }
+      },
+      {
+        "title": "Foleni Kiganjani Queue Management",
+        "category": "Wandel Suite Product",
+        "client": "Wandel Suite",
+        "description": "Digital ticketing and notifications that end wait-time chaos at service points.",
+        "image": "/assets/images/foleni-kiganjani.svg",
+        "tags": [
+          "Digital ticketing",
+          "Queue management"
+        ],
+        "link": {
+          "label": "Explore Wandel Suite",
+          "to": "/platform"
+        }
+      },
+      {
+        "title": "Duka Kamili Retail Operations Platform",
+        "category": "Wandel Suite Product",
+        "client": "Wandel Suite",
+        "description": "Invoicing, inventory tracking, and sales management in one platform for shops and SMEs.",
+        "image": "/assets/images/duka-kamili.svg",
+        "tags": [
+          "Invoicing",
+          "Inventory",
+          "Sales management"
+        ],
+        "link": {
+          "label": "Explore Wandel Suite",
+          "to": "/platform"
+        }
+      }
+    ]
   }
 }

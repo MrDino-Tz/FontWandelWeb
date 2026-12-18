@@ -6,11 +6,7 @@ import Icon from '../ui/Icon';
 import type { IconName } from '../ui/Icon';
 import { asset } from '../../utils/base';
 import { navigationLinks } from '../../data/navigation';
-import {
-  servicesMenu,
-  productsMenu,
-  supportMenu,
-} from '../../data/menus';
+import { servicesMenu, productsMenu } from '../../data/menus';
 
 const platformImages: Record<string, string> = {
   'net-kitonga': '/assets/images/net-kitonga.svg',
@@ -181,42 +177,6 @@ function ProductsMenu() {
   );
 }
 
-function SupportMenu() {
-  const { pathname } = useLocation();
-  return (
-    <div className={MENU_WRAPPER}>
-      <MenuToggle
-        id="mega-menu-support"
-        label="Support"
-        labelledBy="Mega Menu"
-        active={pathname.startsWith('/support')}
-      />
-      <div
-        className={MENU_PANEL}
-        role="menu"
-        aria-orientation="vertical"
-        aria-labelledby="mega-menu-support"
-      >
-        <div className={MENU_INNER}>
-          <div className="gap-x-8 gap-y-4 md:grid md:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
-            {supportMenu.map((section) => (
-              <div key={section.sectionTitle} className="flex flex-col">
-                <p className="text-sm text-slate-600">{section.sectionTitle}</p>
-                <hr className="mb-5 w-3/4 border border-teal-300" />
-                <div className="xl:grid xl:grid-cols-2 2xl:block">
-                  {section.items.map((item) => (
-                    <MenuLinkItem key={item.title} {...item} />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Navbar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -327,7 +287,6 @@ export default function Navbar() {
 
                   <ServicesMenu />
                   <ProductsMenu />
-                  <SupportMenu />
 
                   {navigationLinks.map((link) => (
                     <Link

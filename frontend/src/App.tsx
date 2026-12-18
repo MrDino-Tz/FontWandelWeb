@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Platform from './pages/Platform';
+import Projects from './pages/Projects';
 import Admin, { ADMIN_SECTION_ROUTES } from './pages/admin/Admin';
 import Login from './pages/admin/Login';
 import {
@@ -31,6 +32,7 @@ const pageTitles: [RegExp, string][] = [
   [/^\/about/, 'About | FontWandel Technologies Ltd'],
   [/^\/contact/, 'Contact | FontWandel Technologies Ltd'],
   [/^\/platform/, 'Wandel Suite Products | FontWandel Technologies Ltd'],
+  [/^\/projects/, 'Projects | FontWandel Technologies Ltd'],
   [/^\/fontadmin/, 'Site Admin | FontWandel Technologies Ltd'],
   [/^\/support\/articles\/.+/, 'Guide | FontWandel Technologies Ltd'],
   [/^\/support\/articles/, 'Training Guides | FontWandel Technologies Ltd'],
@@ -88,6 +90,7 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
           <Route path="platform" element={<Platform />} />
+          <Route path="projects" element={<Projects />} />
 
           {/* Retired Downloads section — send old URLs to contact */}
           <Route path="downloads/*" element={<Navigate to="/contact" replace />} />
