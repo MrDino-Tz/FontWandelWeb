@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link, Navigate, NavLink, useParams } from 'react-router-dom';
+import { Link, Navigate, NavLink, useLocation } from 'react-router-dom';
+import { AdminIcons as I } from './AdminIcons';
 import { getVisits } from '../../admin/visits';
 import {
   useContent,
@@ -22,14 +23,19 @@ const SECTION_NAMES: Record<HomeSectionId, string> = {
 };
 
 const inputCls =
-  'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600';
+  'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600';
 
-function Card({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+function Card({ title, hint, children, action }: { title: string; hint?: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h3 className="font-semibold text-slate-800">{title}</h3>
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
-      <div className="mt-4 space-y-3">{children}</div>
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4">
+        <div>
+          <h3 className="text-base font-semibold text-slate-800">{title}</h3>
+          {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+        </div>
+        {action}
+      </div>
+      <div className="space-y-4 px-5 py-5">{children}</div>
     </div>
   );
 }
@@ -37,7 +43,7 @@ function Card({ title, hint, children }: { title: string; hint?: string; childre
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-medium text-slate-600">{label}</span>
+      <span className="mb-1.5 block text-xs font-medium text-slate-600">{label}</span>
       {children}
     </label>
   );
@@ -58,7 +64,7 @@ function ListShell({
       <button
         type="button"
         onClick={onAdd}
-        className="rounded-lg border border-dashed border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 transition hover:border-teal-600 hover:text-teal-700"
+        className="inline-flex items-center rounded-lg border border-dashed border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 transition hover:border-teal-600 hover:text-teal-700"
       >
         + {addLabel}
       </button>
@@ -80,36 +86,15 @@ function ItemShell({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">
-      <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs font-semibold text-slate-500">#{index + 1}</span>
-        <div className="flex gap-1">
-          <button
-            type="button"
-            disabled={index === 0}
-            onClick={() => onMove(-1)}
-            aria-label="Move up"
-            className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 disabled:opacity-40"
-          >
-            ↑
-          </button>
-          <button
-            type="button"
-            disabled={index === total - 1}
-            onClick={() => onMove(1)}
-            aria-label="Move down"
-            className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 disabled:opacity-40"
-          >
-            ↓
-          </button>
-          <button
-            type="button"
-            onClick={onRemove}
-            aria-label="Remove"
-            className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-red-600"
-          >
-            ✕
-          </button>
+    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+      <div className="mb-3 flex items-center justify-between">
+        <span className="inline-flex items-center rounded-md bg-white px-2 py-1 text-xs font-semibold text-slate-500 ring-1 ring-slate-200">
+          Item {index + 1}
+        </span>
+        <div className="flex gap-1.5">
+          <button type="button" disabled={index === 0} onClick={() => onMove(-1)} aria-label="Move up" className="inline-flex size-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40"><I.ArrowUp /></button>
+          <button type="button" disabled={index === total - 1} onClick={() => onMove(1)} aria-label="Move down" className="inline-flex size-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40"><I.ArrowDown /></button>
+          <button type="button" onClick={onRemove} aria-label="Remove" className="inline-flex h-8 items-center justify-center rounded-md border border-red-200 bg-white px-2 text-xs font-medium text-red-600 hover:bg-red-50">Remove</button>
         </div>
       </div>
       <div className="space-y-3">{children}</div>
@@ -729,47 +714,85 @@ type SectionCardKey =
   | 'about'
   | 'footer';
 
-const SECTION_CARDS: { key: SectionCardKey; title: string; hint: string }[] = [
-  { key: 'hero', title: 'Hero', hint: 'Banner pill, headline, subtext, buttons.' },
-  { key: 'layout', title: 'Homepage Layout', hint: 'Reorder sections, or hide any without deleting content.' },
-  { key: 'showcase', title: 'Services Showcase', hint: 'Services grid, images, and bulleted block.' },
-  { key: 'grid', title: 'Why-Us Grid', hint: 'Trust cards with icons.' },
-  { key: 'sectors', title: 'Sectors', hint: 'Who we serve chips.' },
-  { key: 'partners', title: 'Partners', hint: 'Trusted partners and their work.' },
-  { key: 'animated', title: 'Process Panel', hint: 'Process steps and button.' },
-  { key: 'contact', title: 'Contact Info', hint: 'Channels driving home, footer, and contact page.' },
-  { key: 'cta', title: 'CTA Banner', hint: 'Closing banner text and button.' },
-  { key: 'about', title: 'About Page', hint: 'Headline, story, stats, foundation, leadership.' },
-  { key: 'footer', title: 'Footer', hint: 'Brand name and description.' },
+const SECTION_CARDS: {
+  key: SectionCardKey;
+  path: string;
+  title: string;
+  hint: string;
+  group: 'homepage' | 'pages';
+}[] = [
+  { key: 'hero', path: '/fontadmin/hero', title: 'Hero', hint: 'Banner pill, headline, subtext, buttons.', group: 'homepage' },
+  { key: 'layout', path: '/fontadmin/homepage-layout', title: 'Homepage Layout', hint: 'Reorder sections, or hide any without deleting content.', group: 'homepage' },
+  { key: 'showcase', path: '/fontadmin/services-showcase', title: 'Services Showcase', hint: 'Services grid, images, and bulleted block.', group: 'homepage' },
+  { key: 'grid', path: '/fontadmin/why-us-grid', title: 'Why-Us Grid', hint: 'Trust cards with icons.', group: 'homepage' },
+  { key: 'sectors', path: '/fontadmin/sectors', title: 'Sectors', hint: 'Who we serve chips.', group: 'homepage' },
+  { key: 'partners', path: '/fontadmin/partners', title: 'Partners', hint: 'Trusted partners and their work.', group: 'homepage' },
+  { key: 'animated', path: '/fontadmin/process-panel', title: 'Process Panel', hint: 'Process steps and button.', group: 'homepage' },
+  { key: 'contact', path: '/fontadmin/contact-info', title: 'Contact Info', hint: 'Channels driving home, footer, and contact page.', group: 'homepage' },
+  { key: 'cta', path: '/fontadmin/cta-banner', title: 'CTA Banner', hint: 'Closing banner text and button.', group: 'homepage' },
+  { key: 'about', path: '/fontadmin/about-page', title: 'About Page', hint: 'Headline, story, stats, foundation, leadership.', group: 'pages' },
+  { key: 'footer', path: '/fontadmin/footer', title: 'Footer', hint: 'Brand name and description.', group: 'pages' },
 ];
+
+export const ADMIN_SECTION_ROUTES = SECTION_CARDS.map(({ key, path }) => ({ key, path }));
 
 function HomepageCards() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {SECTION_CARDS.map((card) => (
-        <Link
-          key={card.key}
-          to={`/fontadmin/${card.key}`}
-          className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-gold-500 hover:shadow"
-        >
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="font-semibold text-slate-800">{card.title}</h3>
-            <span className="text-slate-400 transition group-hover:translate-x-1 group-hover:text-gold-600">→</span>
-          </div>
-          <p className="mt-1 text-xs text-slate-500">{card.hint}</p>
-        </Link>
-      ))}
+    <div className="space-y-8">
+      {(['homepage', 'pages'] as const).map((group) => {
+        const cards = SECTION_CARDS.filter((card) => card.group === group);
+        return (
+          <section key={group}>
+            <div className="mb-4 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+                  {group === 'homepage' ? 'Homepage sections' : 'Site-wide'}
+                </p>
+                <h2 className="mt-1 text-lg font-semibold text-slate-800">
+                  {group === 'homepage' ? 'Arrange and edit the homepage' : 'About page and footer'}
+                </h2>
+              </div>
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-500 ring-1 ring-slate-200">
+                {cards.length} sections
+              </span>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {cards.map((card, index) => (
+                <Link
+                  key={card.key}
+                  to={card.path}
+                  className="group flex min-h-36 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-md"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex size-9 items-center justify-center rounded-lg bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+                        <I.Layers />
+                      </div>
+                      <span className="dm-sans text-xs font-semibold tabular-nums text-slate-300">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <span className="text-slate-300 transition group-hover:translate-x-1 group-hover:text-gold-600">→</span>
+                  </div>
+                  <h3 className="mt-4 font-semibold text-slate-800">{card.title}</h3>
+                  <p className="mt-1 text-xs leading-5 text-slate-500">{card.hint}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }
 
 function SectionDetail({ cardKey }: { cardKey: SectionCardKey }) {
   const card = SECTION_CARDS.find((c) => c.key === cardKey);
-  if (!card) return <Navigate to="/fontadmin" replace />;
+  if (!card) return <Navigate to="/fontadmin/homepage" replace />;
   return (
     <div className="space-y-5">
       <Link
-        to="/fontadmin"
+        to="/fontadmin/homepage"
         className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-teal-700"
       >
         ← All sections
@@ -922,13 +945,13 @@ function DangerCard() {
 function StatTile({ value, label, to }: { value: number | string; label: string; to?: string }) {
   const body = (
     <>
-      <p className="text-3xl font-bold text-navy-800">{value}</p>
-      <p className="mt-1 text-sm text-slate-600">{label}</p>
+      <p className="text-2xl font-bold tracking-tight text-slate-800">{value}</p>
+      <p className="mt-1 text-xs font-medium text-slate-500">{label}</p>
     </>
   );
   if (!to) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         {body}
       </div>
     );
@@ -936,12 +959,12 @@ function StatTile({ value, label, to }: { value: number | string; label: string;
   return (
     <Link
       to={to}
-      className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-gold-500 hover:shadow"
+      className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-gold-500 hover:shadow-md"
     >
-      {body}
-      <p className="mt-2 text-xs font-medium text-slate-400 transition group-hover:text-gold-600">
-        Manage →
-      </p>
+      <div className="flex items-start justify-between gap-3">
+        {body}
+        <span className="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-gold-600">→</span>
+      </div>
     </Link>
   );
 }
@@ -1008,18 +1031,40 @@ function Dashboard() {
 
 export type AdminView = 'dashboard' | 'homepage' | 'settings' | 'section';
 
-const TABS: { view: Exclude<AdminView, 'section'>; label: string; to: string }[] = [
-  { view: 'dashboard', label: 'Dashboard', to: '/fontadmin/dashboard' },
-  { view: 'homepage', label: 'Homepage', to: '/fontadmin/homepage' },
-  { view: 'settings', label: 'Settings', to: '/fontadmin/settings' },
-];
-
 export default function Admin({ view }: { view: AdminView }) {
   const { sync } = useContent();
-  const { isAuthed, ready, logout } = useAuth();
-  const { section } = useParams();
+  const { isAuthed, ready, logout, username, mode } = useAuth();
+  const { pathname } = useLocation();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem('fontwandel-admin-sidebar-collapsed') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [accountOpen, setAccountOpen] = useState(false);
+
+  // Close menus whenever the route changes.
+  useEffect(() => {
+    setSidebarOpen(false);
+    setAccountOpen(false);
+  }, [pathname]);
+
+  // Remember the desktop sidebar state between visits.
+  useEffect(() => {
+    try {
+      localStorage.setItem('fontwandel-admin-sidebar-collapsed', String(sidebarCollapsed));
+    } catch {
+      // Ignore storage failures (private mode, etc.).
+    }
+  }, [sidebarCollapsed]);
+
+  const routeSlug = pathname.split('/').filter(Boolean).pop() ?? '';
   const cardKey =
-    view === 'section' ? (SECTION_CARDS.find((c) => c.key === section)?.key ?? null) : null;
+    view === 'section'
+      ? (SECTION_CARDS.find((card) => card.path.endsWith(`/${routeSlug}`))?.key ?? null)
+      : null;
 
   if (!ready) {
     return (
@@ -1035,108 +1080,230 @@ export default function Admin({ view }: { view: AdminView }) {
     sync === 'saving'
       ? 'Saving…'
       : sync === 'saved'
-        ? 'All changes saved.'
+        ? 'Saved'
         : sync === 'error'
-          ? 'Could not save to the server.'
-          : '';
+          ? 'Save failed'
+          : 'All changes saved';
+
+  const pageTitle =
+    view === 'dashboard'
+      ? 'Dashboard'
+      : view === 'settings'
+        ? 'Settings'
+        : (cardKey && SECTION_CARDS.find((c) => c.key === cardKey)?.title) || 'Homepage';
+
+  const nav = [
+    { to: '/fontadmin/dashboard', label: 'Dashboard', icon: I.LayoutDashboard },
+    { to: '/fontadmin/homepage', label: 'Homepage', icon: I.Layers },
+    { to: '/fontadmin/settings', label: 'Settings', icon: I.Settings },
+  ];
+
+  const content =
+    view === 'dashboard' ? (
+      <Dashboard />
+    ) : view === 'homepage' ? (
+      cardKey ? <SectionDetail cardKey={cardKey} /> : <HomepageCards />
+    ) : view === 'section' ? (
+      cardKey ? <SectionDetail cardKey={cardKey} /> : <Navigate to="/fontadmin/homepage" replace />
+    ) : view === 'settings' ? (
+      <>
+        <SessionCard />
+        <BackupCard />
+        <DangerCard />
+      </>
+    ) : (
+      <Navigate to="/fontadmin/homepage" replace />
+    );
 
   return (
-    <div className="flex min-h-screen bg-off-white">
-      <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col bg-navy-800 text-white">
-        <div className="px-5 pt-6 pb-4">
-          <p className="dm-sans text-xl">
-            <span className="font-semibold text-gold-500">Font</span>Wandel
-          </p>
-          <p className="mt-1 text-xs text-slate-400">Site Admin</p>
-        </div>
-        <nav className="grow space-y-1 overflow-y-auto px-3">
-          {TABS.map((t) => (
-            <NavLink
-              key={t.view}
-              to={t.to}
-              className={({ isActive }) =>
-                `flex w-full items-center rounded-lg px-3 py-2 text-left text-sm font-medium transition ${
-                  isActive
-                    ? 'bg-white/10 text-white ring-1 ring-inset ring-gold-500'
-                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                }`
-              }
+    <div className="flex min-h-screen bg-slate-50 text-slate-800">
+      {sidebarOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation"
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-[1px] lg:hidden"
+        />
+      )}
+
+      <aside
+        id="admin-sidebar"
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col overflow-hidden border-r border-slate-200 bg-white transition-all duration-300 ease-in-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+          sidebarCollapsed ? 'lg:w-20' : 'lg:w-64'
+        } ${sidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}`}
+      >
+        <div
+          className={`flex h-16 shrink-0 items-center justify-between border-b border-slate-100 ${
+            sidebarCollapsed ? 'px-5 lg:justify-center lg:px-3' : 'px-5'
+          }`}
+        >
+          <Link
+            to="/"
+            className={`dm-sans whitespace-nowrap text-lg ${sidebarCollapsed ? 'lg:hidden' : ''}`}
+          >
+            <span className="font-semibold text-gold-600">Font</span>Wandel
+            <span className="ml-1 text-xs font-medium text-slate-400">Admin</span>
+          </Link>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-controls="admin-sidebar"
+              title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={() => setSidebarCollapsed((v) => !v)}
+              className="hidden rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 lg:inline-flex"
             >
-              {t.label}
-            </NavLink>
-          ))}
+              {sidebarCollapsed ? <I.ChevronRight /> : <I.ChevronLeft />}
+            </button>
+            <button
+              type="button"
+              aria-label="Close sidebar"
+              onClick={() => setSidebarOpen(false)}
+              className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden"
+            >
+              <I.ChevronLeft />
+            </button>
+          </div>
+        </div>
+
+        <nav
+          className={`flex-1 space-y-1 overflow-x-hidden overflow-y-auto ${
+            sidebarCollapsed ? 'p-4 lg:p-3' : 'p-4'
+          }`}
+        >
+          <p
+            className={`mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 ${
+              sidebarCollapsed ? 'lg:hidden' : ''
+            }`}
+          >
+            Workspace
+          </p>
+          {nav.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                aria-label={item.label}
+                title={sidebarCollapsed ? item.label : undefined}
+                onClick={() => setSidebarOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                    sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+                  } ${
+                    isActive
+                      ? 'bg-teal-600 text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }`
+                }
+              >
+                <Icon size={18} className="shrink-0" />
+                <span className={`truncate ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
+                  {item.label}
+                </span>
+              </NavLink>
+            );
+          })}
         </nav>
-        <div className="space-y-2 p-3">
+
+        <div
+          className={`border-t border-slate-100 ${
+            sidebarCollapsed ? 'p-4 lg:p-3' : 'p-4'
+          }`}
+        >
+          <div
+            className={`mb-3 flex items-center gap-3 rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200 ${
+              sidebarCollapsed ? 'lg:justify-center lg:p-2' : ''
+            }`}
+          >
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-teal-600 text-white">
+              <I.User size={18} />
+            </div>
+            <div className={`min-w-0 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
+              <p className="truncate text-sm font-semibold text-slate-800">{username ?? 'Admin'}</p>
+              <p className="truncate text-xs text-slate-500">
+                {mode === 'api' ? 'Live API session' : 'Local demo session'}
+              </p>
+            </div>
+          </div>
           <button
             type="button"
             onClick={logout}
-            className="w-full rounded-lg border border-white/20 px-3 py-2 text-sm font-medium text-slate-200 transition hover:border-white/50 hover:text-white"
+            aria-label="Log out"
+            title={sidebarCollapsed ? 'Log out' : undefined}
+            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50 ${
+              sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+            }`}
           >
-            Log out
+            <I.LogOut size={18} className="shrink-0" />
+            <span className={sidebarCollapsed ? 'lg:hidden' : ''}>Log out</span>
           </button>
           <Link
             to="/"
-            className="block w-full rounded-lg bg-gold-500 px-3 py-2 text-center text-sm font-semibold text-black transition hover:bg-gold-600"
+            aria-label="Back to site"
+            title={sidebarCollapsed ? 'Back to site' : undefined}
+            className={`mt-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 ${
+              sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''
+            }`}
           >
-            ← Back to site
+            <I.ExternalLink size={18} className="shrink-0" />
+            <span className={sidebarCollapsed ? 'lg:hidden' : ''}>Back to site</span>
           </Link>
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 px-4 py-8 sm:px-8">
-        <div className="mx-auto max-w-3xl">
-          <div className="mb-6">
-            <h1 className="text-2xl font-semibold text-slate-800">
-              {view === 'dashboard'
-                ? 'Dashboard'
-                : view === 'homepage'
-                  ? 'Homepage'
-                  : view === 'settings'
-                    ? 'Settings'
-                    : (cardKey && SECTION_CARDS.find((c) => c.key === cardKey)?.title) || 'Homepage'}
-            </h1>
-            <p className="mt-1 text-sm text-slate-500">
-              {view === 'dashboard'
-                ? 'General stats across the whole site.'
-                : view === 'homepage' && !cardKey
-                  ? 'Everything on this page as cards — pick one to edit.'
-                  : view === 'homepage'
-                    ? 'Changes save automatically.'
-                    : view === 'settings'
-                      ? 'Session, backups, and destructive actions.'
-                      : 'Changes save automatically.'}{' '}
-              {syncLabel && (
-                <span
-                  className={
-                    sync === 'error' ? 'font-medium text-red-600' : 'text-teal-700'
-                  }
-                >
-                  {syncLabel}
-                </span>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6">
+          <div className="flex items-center gap-3">
+            <button type="button" aria-label="Open sidebar" onClick={() => setSidebarOpen(true)} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"><I.Menu /></button>
+            <div>
+              <p className="text-xs font-medium text-slate-400">Site Admin / {pageTitle}</p>
+              <h1 className="text-lg font-semibold text-slate-800">{pageTitle}</h1>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className={`hidden rounded-full px-3 py-1.5 text-xs font-semibold sm:inline-flex ${sync === 'error' ? 'bg-red-50 text-red-600' : sync === 'saving' ? 'bg-amber-50 text-amber-700' : 'bg-teal-50 text-teal-700'}`}>
+              {syncLabel}
+            </span>
+            <div className="relative">
+              <button type="button" aria-label="Account menu" onClick={() => setAccountOpen((v) => !v)} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                <span className="flex size-8 items-center justify-center rounded-full bg-navy-800 text-white"><I.User size={16} /></span>
+                <span className="hidden sm:inline">{username ?? 'Account'}</span>
+              </button>
+              {accountOpen && (
+                <>
+                  <button type="button" aria-label="Close account menu" className="fixed inset-0 z-40" onClick={() => setAccountOpen(false)} />
+                  <div className="absolute right-0 z-50 mt-2 w-52 rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
+                    <div className="border-b border-slate-100 px-3 py-2">
+                      <p className="text-sm font-semibold text-slate-800">{username ?? 'Admin'}</p>
+                      <p className="text-xs text-slate-500">{mode === 'api' ? 'Live API' : 'Local demo'}</p>
+                    </div>
+                    <Link to="/fontadmin/settings" onClick={() => setAccountOpen(false)} className="mt-1 flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"><I.Settings size={16} />Settings</Link>
+                    <button type="button" onClick={() => { setAccountOpen(false); logout(); }} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50"><I.LogOut size={16} />Log out</button>
+                  </div>
+                </>
               )}
-            </p>
+            </div>
           </div>
-          <div className="space-y-5">
-            {view === 'dashboard' ? (
-              <Dashboard />
-            ) : view === 'homepage' ? (
-              <HomepageCards />
-            ) : view === 'settings' ? (
-              <>
-                <SessionCard />
-                <BackupCard />
-                <DangerCard />
-              </>
-            ) : section && !cardKey ? (
-              <Navigate to="/fontadmin/homepage" replace />
-            ) : cardKey ? (
-              <SectionDetail cardKey={cardKey} />
-            ) : (
-              <Navigate to="/fontadmin/homepage" replace />
-            )}
+        </header>
+
+        <main className="flex-1 overflow-x-hidden">
+          <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+            <div className="mb-6">
+              <p className="text-sm text-slate-500">
+                {view === 'dashboard'
+                  ? 'Overview of your website and content.'
+                  : view === 'settings'
+                    ? 'Session, backups, and destructive actions.'
+                    : cardKey
+                      ? 'Changes save automatically.'
+                      : 'Manage the sections shown on your homepage.'}
+              </p>
+            </div>
+            <div className="space-y-6">{content}</div>
           </div>
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }

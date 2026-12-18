@@ -6,7 +6,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Platform from './pages/Platform';
-import Admin from './pages/admin/Admin';
+import Admin, { ADMIN_SECTION_ROUTES } from './pages/admin/Admin';
 import Login from './pages/admin/Login';
 import {
   ArticlesIndex,
@@ -79,7 +79,10 @@ export default function App() {
         <Route path="fontadmin/dashboard" element={<Admin view="dashboard" />} />
         <Route path="fontadmin/homepage" element={<Admin view="homepage" />} />
         <Route path="fontadmin/settings" element={<Admin view="settings" />} />
-        <Route path="fontadmin/:section" element={<Admin view="section" />} />
+        {ADMIN_SECTION_ROUTES.map(({ key, path }) => (
+          <Route key={key} path={path.replace(/^\//, '')} element={<Admin view="section" />} />
+        ))}
+        <Route path="fontadmin/*" element={<Navigate to="/fontadmin/homepage" replace />} />
         <Route element={<BaseLayout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />

@@ -356,7 +356,7 @@ const defaults: SiteContent = {
     ],
     leadershipTitle: 'Leadership',
     leadership: [
-      'FontWandel is run by a lean team of 9 — 6 working team members delivering development, IT support, and cybersecurity services, and 3 board members providing strategic guidance and oversight.',
+      'FontWandel Technologies Ltd. is led by a dedicated team of technology professionals committed to delivering innovative, reliable, and customized digital solutions. Our team brings together expertise in software development, IT support, cybersecurity, systems administration, and digital innovation.',
       'Chrispin Silvery Karengi — Founder & Technical Director. A BSc Cybersecurity and Information Technology graduate, leading FontWandel\u2019s strategic direction and technical delivery, from systems architecture and cybersecurity to the rollout of digital transformation projects for government institutions, schools, SMEs, and corporate organizations. Areas of focus: Cybersecurity, Systems Architecture, Digital Strategy, IT Infrastructure.',
     ],
   },
