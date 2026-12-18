@@ -20,11 +20,11 @@ const platformImages: Record<string, string> = {
 };
 
 const MENU_WRAPPER =
-  'hs-dropdown [--adaptive:none] [--is-collapse:true] [--strategy:static] xl:[--is-collapse:false] xl:[--strategy:absolute] xl:[--trigger:hover]';
+  'hs-dropdown [--adaptive:none] [--is-collapse:true] [--strategy:static] lg:[--is-collapse:false] lg:[--strategy:absolute] lg:[--trigger:hover]';
 const MENU_PANEL =
-  'hs-dropdown-menu hs-dropdown-open:opacity-100 relative start-0 top-full z-10 mt-2 hidden w-full max-w-(--breakpoint-md) min-w-60 opacity-0 transition-[opacity,margin] duration-150 before:absolute before:start-0 before:-top-5 before:h-5 before:w-full xl:left-1/2 xl:-translate-x-1/2 xl:duration-300';
+  'hs-dropdown-menu hs-dropdown-open:opacity-100 relative start-0 top-full z-10 mt-2 hidden w-full max-w-(--breakpoint-md) min-w-60 opacity-0 transition-[opacity,margin] duration-150 before:absolute before:start-0 before:-top-5 before:h-5 before:w-full lg:left-1/2 lg:-translate-x-1/2 lg:duration-300';
 const MENU_INNER =
-  'from-teal-100 via-transparent to-white px-4 py-2 lg:mx-8 xl:mx-6 xl:rounded-lg xl:bg-white xl:bg-linear-to-t/oklch xl:px-16 xl:py-10 xl:shadow-lg xl:ring-1 xl:ring-teal-950/5';
+  'from-teal-100 via-transparent to-white px-4 py-2 lg:mx-6 lg:rounded-lg lg:bg-white lg:bg-linear-to-t/oklch lg:px-10 lg:py-10 lg:shadow-lg lg:ring-1 lg:ring-teal-950/5 xl:px-16';
 
 function MenuToggle({
   id,
@@ -246,8 +246,8 @@ export default function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="fixed start-1/2 top-5 z-50 mx-auto flex w-full max-w-sm -translate-x-1/2 transform flex-wrap rounded-2xl border-b border-slate-100 bg-white bg-linear-to-t/oklch from-teal-100 via-transparent to-white p-4 shadow-xs sm:max-w-xl md:max-w-4xl md:flex-nowrap md:justify-start lg:max-w-5xl xl:max-w-6xl xl:shadow-none xl:ring-teal-950/5 2xl:max-w-[81rem] 2xl:via-0%">
-      <nav className="relative mx-auto w-full px-4 py-2 sm:px-6 lg:px-8 xl:flex xl:max-w-7xl xl:items-center xl:justify-between xl:gap-3 2xl:max-w-[85rem]">
+    <header className="fixed start-1/2 top-5 z-50 mx-auto flex w-full max-w-[calc(100%-2rem)] -translate-x-1/2 transform flex-wrap rounded-2xl border-b border-slate-100 bg-white bg-linear-to-t/oklch from-teal-100 via-transparent to-white p-4 shadow-xs sm:max-w-xl md:max-w-4xl md:flex-nowrap md:justify-start lg:max-w-5xl xl:max-w-6xl xl:shadow-none xl:ring-teal-950/5 2xl:max-w-[81rem] 2xl:via-0%">
+      <nav className="relative mx-auto w-full px-4 py-2 sm:px-6 lg:flex lg:max-w-7xl lg:items-center lg:justify-between lg:gap-3 lg:px-8 2xl:max-w-[85rem]">
         <div className="flex items-center justify-between gap-x-1">
           <Link
             to="/"
@@ -264,7 +264,7 @@ export default function Navbar() {
           </Link>
           <button
             type="button"
-            className="hs-collapse-toggle relative flex size-9 items-center justify-center rounded-lg border border-slate-200 text-[12px] font-medium text-slate-800 hover:bg-slate-100 focus:bg-slate-100 focus:outline-hidden xl:hidden"
+            className="hs-collapse-toggle relative flex size-9 items-center justify-center rounded-lg border border-slate-200 text-[12px] font-medium text-slate-800 hover:bg-slate-100 focus:bg-slate-100 focus:outline-hidden lg:hidden"
             id="hs-header-base-collapse"
             aria-expanded="false"
             aria-controls="hs-header-base"
@@ -308,13 +308,13 @@ export default function Navbar() {
 
         <div
           id="hs-header-base"
-          className="hs-collapse hidden grow basis-full overflow-hidden transition-all duration-300 xl:ml-12 xl:block 2xl:ml-20"
+          className="hs-collapse hidden grow basis-full overflow-hidden transition-all duration-300 lg:ml-6 lg:block xl:ml-12 2xl:ml-20"
           aria-labelledby="hs-header-base-collapse"
         >
           <div className="max-h-[75vh] overflow-hidden overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-track]:bg-slate-100">
-            <div className="flex flex-col gap-0.5 py-2 xl:flex-row xl:items-center xl:gap-1 xl:py-0">
+            <div className="flex flex-col gap-0.5 py-2 lg:flex-row lg:items-center lg:gap-1 lg:py-0">
               <div className="grow">
-                <div className="flex flex-col gap-0.5 xl:flex-row xl:items-center xl:justify-evenly xl:gap-1">
+                <div className="flex flex-col gap-0.5 lg:flex-row lg:items-center lg:justify-evenly lg:gap-1">
                   <Link
                     to="/"
                     className={`flex items-center rounded-lg p-2 font-medium text-slate-800 hover:bg-slate-100 focus:bg-slate-100 focus:outline-hidden ${
@@ -343,7 +343,7 @@ export default function Navbar() {
                   ))}
                 </div>
               </div>
-              <div className="mt-5 flex flex-wrap items-center gap-x-1.5 xl:mt-0 xl:ml-6">
+              <div className="mt-5 flex flex-wrap items-center gap-x-1.5 lg:mt-0 lg:ml-6">
                 <Button
                   variant="primary"
                   className="inline-flex border-none py-2! text-nowrap"
