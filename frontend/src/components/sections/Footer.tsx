@@ -6,6 +6,16 @@ import { ApiError, apiSend } from '../../api';
 
 const copyrightYear = new Date().getFullYear();
 
+const footerLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'Services', to: '/#services' },
+  { label: 'Products', to: '/platform' },
+  { label: 'Projects', to: '/projects' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
+  { label: 'Support', to: '/contact#support' },
+];
+
 export default function Footer() {
   const { content } = useContent();
   const { companyName, description } = content.footer;
@@ -44,8 +54,8 @@ export default function Footer() {
     <footer className="mt-auto w-full bg-linear-to-t from-teal-200 via-transparent to-white pb-10">
       <div className="mx-auto mt-auto w-full max-w-[85rem] px-4 pb-10 sm:px-6 lg:px-8">
         <hr className="mb-10 border-slate-200" />
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-5">
-          <div className="col-span-full self-center xl:col-span-2">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4 xl:grid-cols-12">
+          <div className="col-span-full self-center md:col-span-4 xl:col-span-4">
             <Link to="/" className="flex-none" aria-label="FontWandel home">
               <img
                 src={asset('/FontwandelLogo.png')}
@@ -55,11 +65,24 @@ export default function Footer() {
                 height={64}
               />
             </Link>
-            <p className="mt-5 text-pretty text-slate-600 lg:w-5/12 xl:w-10/12">
+            <p className="mt-5 text-lg font-semibold text-slate-800">{companyName}</p>
+            <p className="mt-1.5 max-w-md text-pretty text-slate-600">
               {description}
             </p>
           </div>
-          <div className="col-span-1 md:col-span-2 xl:col-span-1 xl:col-start-3 text-sm text-slate-600">
+          <nav className="col-span-1 text-sm text-slate-600 xl:col-span-2" aria-label="Footer">
+            <p className="mb-2 font-semibold text-slate-700">Explore</p>
+            <ul className="space-y-1.5">
+              {footerLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="transition hover:text-teal-700">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="col-span-1 text-sm text-slate-600 xl:col-span-2">
             <p className="font-semibold text-slate-700 mb-2">Contact</p>
             <p>Arusha, Tanzania</p>
             {phones.map((phone) => (
@@ -77,7 +100,7 @@ export default function Footer() {
               </p>
             ))}
           </div>
-          <div id="subscribe" className="col-span-2 md:col-span-3 xl:col-span-2 scroll-mt-32">
+          <div id="subscribe" className="col-span-2 scroll-mt-32 md:col-span-2 xl:col-span-4">
             <h3 className="font-semibold text-slate-700">More information?</h3>
             {subState === 'sent' ? (
               <p className="mt-3 rounded-lg bg-teal-50 px-3 py-2.5 text-sm font-medium text-teal-700">

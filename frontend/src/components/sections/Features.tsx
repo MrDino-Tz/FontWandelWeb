@@ -27,7 +27,10 @@ export function FeatureShowcase() {
   const { content } = useContent();
   const showcase = content.showcase;
   return (
-    <div className="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-20">
+    <div
+      id="services"
+      className="mx-auto max-w-[85rem] scroll-mt-28 px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-20"
+    >
       <div className="mx-auto mb-10 max-w-2xl text-center lg:mb-14">
         <h2 className="text-2xl font-semibold text-balance text-slate-800 md:text-3xl md:leading-tight">
           {showcase.heading}
