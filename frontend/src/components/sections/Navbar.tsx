@@ -206,8 +206,8 @@ export default function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="fixed start-1/2 top-5 z-50 mx-auto flex w-full max-w-[calc(100%-2rem)] -translate-x-1/2 transform flex-wrap rounded-2xl border-b border-slate-100 bg-white bg-linear-to-t/oklch from-teal-100 via-transparent to-white p-4 shadow-xs sm:max-w-xl md:max-w-4xl md:flex-nowrap md:justify-start lg:max-w-5xl xl:max-w-6xl xl:shadow-none xl:ring-teal-950/5 2xl:max-w-[81rem] 2xl:via-0%">
-      <nav className="relative mx-auto w-full px-4 py-2 sm:px-6 lg:flex lg:max-w-7xl lg:items-center lg:justify-between lg:gap-3 lg:px-8 2xl:max-w-[85rem]">
+    <header className="fixed start-1/2 top-5 z-50 mx-auto flex w-full max-w-[calc(100%-2rem)] -translate-x-1/2 transform flex-wrap rounded-2xl border-b border-slate-100 bg-white bg-linear-to-t/oklch from-teal-100 via-transparent to-white px-4 py-2 shadow-xs sm:max-w-xl md:max-w-4xl md:flex-nowrap md:justify-start lg:max-w-5xl xl:max-w-6xl xl:shadow-none xl:ring-teal-950/5 2xl:max-w-[81rem] 2xl:via-0%">
+      <nav className="relative mx-auto w-full px-4 sm:px-6 lg:flex lg:max-w-7xl lg:items-center lg:justify-between lg:gap-3 lg:px-8 2xl:max-w-[85rem]">
         <div className="flex items-center justify-between gap-x-1">
           <Link
             to="/"
@@ -215,11 +215,11 @@ export default function Navbar() {
             aria-label="FontWandel Logo"
           >
             <img
-              src={asset('/FontwandelLogo.png')}
-              alt="FontWandel Technologies Ltd"
-              className="h-12 w-auto rounded-lg"
-              width={72}
-              height={48}
+              src={asset('/FW-LOGO.png')}
+              alt="FontWandel Technologies Ltd Logo"
+              className="h-16 w-auto rounded-lg"
+              width={92}
+              height={64}
             />
           </Link>
           <button
